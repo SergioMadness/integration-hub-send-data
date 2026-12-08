@@ -44,6 +44,11 @@ class SendDataSubsystem implements ISendDataSubsystem
     public function process(EventData $eventData): EventData
     {
         $options = $this->getProcessOptions()->getOptions();
+        if (filled($options['connection_id'] ?? null)) {
+            $result = app(ConnectedRequest::class)->send($options, $this->getProcessOptions()->owner_id ?? null, $eventData->getData());
+
+            return $eventData->setData($result);
+        }
         if (!isset($options['url'], $options['method'])) {
             throw new Exception('URL and method required');
         }

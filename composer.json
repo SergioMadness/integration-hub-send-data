@@ -14,6 +14,7 @@
   "prefer-stable": true,
   "require": {
     "php": ">=8.4",
+    "professionalweb/integration-hub-connections": "dev-develop",
     "professionalweb/integration-hub-common": "dev-develop"
   },
   "require-dev": {
