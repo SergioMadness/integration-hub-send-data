@@ -59,10 +59,15 @@ class SendData implements SendDataService
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headersToSend);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
 
-        $body = (string)curl_exec($curl);
-
-        if (($code = curl_getinfo($curl, CURLINFO_HTTP_CODE)) >= 400) {
-            throw new Exception($body, $code);
+        curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($curl, CURLOPT_TIMEOUT, 15);
+        $body = curl_exec($curl);
+        if ($body === false) {
+            throw new Exception('HTTP transport failed (cURL ' . curl_errno($curl) . ').');
+        }
+        $code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        if ($code < 200 || $code >= 300) {
+            throw new Exception('HTTP request returned status ' . $code . '.', $code);
         }
         if (($contentType = curl_getinfo($curl, CURLINFO_CONTENT_TYPE)) !== null && strpos($contentType, 'json') !== false) {
             return json_decode($body, true);

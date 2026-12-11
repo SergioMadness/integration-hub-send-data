@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace professionalweb\IntegrationHub\SendData\Services;
 
-use Log;
-use Throwable;
 use Exception;
 use professionalweb\IntegrationHub\SendData\Models\SendDataOptions;
 use professionalweb\IntegrationHub\SendData\Traits\UseSendDataService;
@@ -52,15 +50,10 @@ class SendDataSubsystem implements ISendDataSubsystem
         if (!isset($options['url'], $options['method'])) {
             throw new Exception('URL and method required');
         }
-        try {
-            $data = [
-                'response' => $this->getSendDataService()->sendData($options['method'], $options['url'], $eventData->getData(), $options['json'] ?? false, $options['headers'] ?? []),
-            ];
-        } catch (Throwable $ex) {
-            Log::error($ex);
-            $data = [];
-        }
+        $response = $this->getSendDataService()->sendData(
+            $options['method'], $options['url'], $eventData->getData(), $options['json'] ?? false, $options['headers'] ?? []
+        );
 
-        return $eventData->setData($data);
+        return $eventData->setData(['response' => $response]);
     }
 }
