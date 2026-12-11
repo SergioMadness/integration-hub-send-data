@@ -1,0 +1,24 @@
+src/Services/SendData.php
+  s_b0583a115da571::t_79e0d5356a0319 62-70
+src/Services/SendDataSubsystem.php
+  s_b0583a115da571::t_79e0d5356a0319 53-55,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "0.0.71",
+  "base_commit_sha": "0f090baffeff37c715b8a2ed4cfde559ad5f75c8",
+  "prompts": {},
+  "sessions": {
+    "s_b0583a115da571": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a2646d-d0e9-7950-8b5e-b9de9acb783b",
+        "model": "unknown"
+      },
+      "human_author": "SergioMadness <madness.sergio@gmail.com>",
+      "accepted_lines": 13,
+      "overridden_lines": 0
+    }
+  },
+  "install_id": "84cb1916-2123-4a4a-bdae-204439676f0a"
+}
