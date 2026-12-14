@@ -42,7 +42,7 @@ class ConnectedRequest
             throw new DomainException('Не удалось связаться с сервером подключения.');
         }
         if (! $response->successful()) {
-            throw new DomainException("HTTP-запрос завершился с кодом {$response->status()}.");
+            throw new DomainException("HTTP-запрос завершился с кодом {$response->status()}.", previous: new \Illuminate\Http\Client\RequestException($response));
         }
 
         return ['response' => $response->json() ?? $response->body()];

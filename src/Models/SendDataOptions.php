@@ -30,6 +30,7 @@ class SendDataOptions implements SubsystemOptions
     public function getOptions(): array
     {
         return [
+            'json' => ['name' => 'Отправлять тело запроса в JSON', 'type' => 'boolean'],
             'connection_id' => ['name' => 'Подключение HTTP', 'type' => 'connection', 'kind' => 'http'],
             'path' => ['name' => 'Путь относительно базового URL', 'type' => 'string'],
             'url' => [
